@@ -1,0 +1,28 @@
+# Toolchain und Build-Ausgaben
+/sources/build/
+/sources/toolchain/
+*.exe
+*.o
+*.axf
+__pycache__/
+
+# Firmware und SD-Karte besorgt sich jeder selbst
+/firmware/
+/sdcard/
+*.ptf
+*.vhd
+eeprom.bin
+
+# Unveränderte CE, gibt es bei Polyend
+/sources/tracker-ce-main.zip
+
+# Lokale Einstellungen, Logs
+/ptemu.ini
+*.log
+*.log.old
+
+# Secrets
+.env
+.env.*
+*.pem
+*.pfx

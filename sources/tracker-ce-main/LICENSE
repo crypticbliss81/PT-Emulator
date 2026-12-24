@@ -1,0 +1,107 @@
+Polyend Tracker Community Edition License
+(MIT License with Wholesale Commercial Clone Restriction)
+
+Copyright (c) 2020-2026 Polyend Sp. z o.o. and Polyend Tracker Community Edition Contributors
+
+================================================================================
+PART 1: SOURCE CODE, SDKs, OPEN SYNTH ENGINES & MODULES (MIT LICENSE)
+================================================================================
+
+All source code, headers, SDKs, open-source synthesizer engines, DSP modules,
+drivers, utilities, and documentation in this repository — including:
+  - `.ptfx` Sample Editor Plugin SDK (`editor-fx-sdk/`)
+  - `.psyn` Synth Plugin SDK & open-source C++ synthesizer engines (`synth-plugin-sdk/`, including `CHIP`)
+  - Open Synth SDK & PolySynth / PolyDSP host and DSP modules (`synth/include/`, `synth/source/`)
+  - Hardware abstraction layers, drivers, audio libraries, and utilities (`platforms/`, `util/`, `core/libs/`)
+  - Individual classes, DSP algorithms, UI widgets, and source modules in `core/`
+
+are licensed under the standard MIT License below, subject only to the
+Wholesale Commercial Clone Restriction in Part 2 with respect to the complete
+integrated Polyend Tracker application/firmware as a whole, and Part 3 with
+respect to the precompiled proprietary factory `.psyn` synthesizer plugins in
+`synth/prebuilt/`.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice, this permission notice, and the conditions in
+Part 2 shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+================================================================================
+PART 2: WHOLESALE COMMERCIAL CLONE RESTRICTION & EXPRESS PERMISSIONS
+================================================================================
+
+1. What Is Expressly Permitted (Commercial & Non-Commercial):
+   (a) Music Production, Live Performance & Content Creation:
+       Using the firmware to compose, record, produce, perform, distribute,
+       broadcast, or monetize music, albums, sample packs, paid live
+       performances ("gigs"), courses, or monetized video/streaming content
+       is EXPRESSLY PERMITTED without restriction.
+   (b) Selling Custom `.ptfx` & `.psyn` Plugins:
+       Building, distributing, and selling custom `.ptfx` Sample Editor plugins
+       built with `editor-fx-sdk/` or custom `.psyn` synthesizer plugins built
+       with `synth-plugin-sdk/` (commercially or non-commercially, excluding the
+       proprietary factory `.psyn` binaries in `synth/prebuilt/`) is EXPRESSLY
+       PERMITTED under the pure MIT License in Part 1.
+   (c) Reusing Code, Drivers, DSP, and Open Synth Engines in Other Projects:
+       Reusing, modifying, or incorporating individual components, drivers,
+       DSP algorithms, UI helpers, SDKs, or open-source C++ synth engines
+       (such as `synth-plugin-sdk/engines/`) into your own open-source or commercial
+       software (e.g., VST/AU/CLAP plugins, iOS/desktop apps) or original
+       hardware products (e.g., Eurorack modules, standalone instruments that
+       are not clones of the Polyend Tracker) is EXPRESSLY PERMITTED under the
+       MIT License in Part 1.
+
+2. What Is Prohibited (No Wholesale Commercial Clones):
+   Notwithstanding the permissions in Part 1, you may NOT:
+   (a) Commercial Hardware Clones:
+       Manufacture, distribute, or sell a commercial hardware product that is
+       preloaded with, designed primarily to run, or marketed to use the
+       complete Polyend Tracker firmware/application (or a substantially
+       unmodified or re-skinned derivative of the complete firmware/application);
+   (b) Commercial Software Clones / Ports:
+       Sell, license for a fee, or commercially distribute the complete Polyend
+       Tracker application/firmware (or a direct port or substantially
+       unmodified derivative of the integrated Tracker sequencer, UI, and
+       workflow as a whole) as a paid standalone software application, paid
+       plugin, or paid mobile/desktop app;
+   (c) Selling Firmware Builds:
+       Sell or charge a fee for downloading or obtaining compiled `.ptf`
+       firmware images or source distributions of the Polyend Tracker firmware;
+   (d) Trademark & Trade Dress:
+       Nothing in this License grants any right to use the "Polyend" or
+       "Polyend Tracker" trade names, trademarks, service marks, logos, boot
+       screens, or hardware trade dress in connection with any third-party
+       commercial product.
+
+================================================================================
+PART 3: PRECOMPILED FACTORY SYNTH PLUGINS (`synth/prebuilt/`) & THIRD-PARTY CODE
+================================================================================
+
+1. Precompiled Factory Synth Plugins (`synth/prebuilt/*.psyn`):
+   No proprietary static libraries (`.a`) are linked into the firmware.
+   All open-source host, mixer, amplifier, and master FX DSP code (`libPolySynth`,
+   `PolyDSP`, `Delay`, `Reverb`, `Modulation`) is compiled from source under
+   Part 1. The precompiled factory `.psyn` plugin binaries in `synth/prebuilt/`
+   (`ACD.psyn`, `DIRT.psyn`, `FAT.psyn`, `PERC.psyn`, `PHZ.psyn`, `VAP.psyn`, `WTFM.psyn`)
+   contain Polyend's proprietary factory synthesizer engines. They are governed
+   by `synth/prebuilt/LICENSE-PROPRIETARY.txt`, which permits free use on
+   authentic Polyend hardware as well as personal, hobbyist, and DIY
+   non-commercial projects, while prohibiting embedding or redistributing those
+   proprietary binaries in commercial third-party products or paid bundles.
+
+2. Third-Party Components:
+   Third-party libraries and components listed in `NOTICE.md` remain governed
+   by their respective original licenses.

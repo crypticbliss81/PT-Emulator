@@ -1,0 +1,2 @@
+// Icon 1 is what Explorer shows and what the windows load (gui.cpp, gui_debug.cpp).
+1 ICON "ptemu.ico"

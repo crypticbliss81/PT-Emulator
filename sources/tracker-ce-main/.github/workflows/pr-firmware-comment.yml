@@ -1,0 +1,151 @@
+name: Comment PR Firmware Links (Fork PRs)
+
+on:
+  workflow_run:
+    workflows: ["Build Tracker CE Firmware"]
+    types:
+      - completed
+
+permissions:
+  actions: read
+  pull-requests: write
+
+jobs:
+  comment-pr:
+    runs-on: ubuntu-22.04
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name != github.repository
+    steps:
+      - name: Post or Update Firmware Links Comment on Fork PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const wfRun = context.payload.workflow_run;
+            const runId = wfRun.id;
+            const shortSha = wfRun.head_sha.slice(0, 7);
+
+            const jobs = await github.rest.actions.listJobsForWorkflowRun({
+              owner,
+              repo,
+              run_id: runId
+            });
+            const buildJob = jobs.data.jobs.find(j => j.name === 'build-firmware') || jobs.data.jobs[0];
+            if (!buildJob) {
+              core.warning('Could not locate build-firmware job in workflow_run.');
+              return;
+            }
+
+            const logResponse = await github.rest.actions.downloadJobLogsForWorkflowRun({
+              owner,
+              repo,
+              job_id: buildJob.id
+            });
+            const logText = typeof logResponse.data === 'string'
+              ? logResponse.data
+              : Buffer.from(logResponse.data).toString('utf8');
+
+            let prNumber = wfRun.pull_requests && wfRun.pull_requests.length > 0
+              ? wfRun.pull_requests[0].number
+              : null;
+
+            if (!prNumber) {
+              const prMatch = logText.match(/PR_TARGET_NUMBER=(\d+)/);
+              if (prMatch) {
+                prNumber = parseInt(prMatch[1], 10);
+              }
+            }
+
+            if (!prNumber && wfRun.head_repository && wfRun.head_branch) {
+              const pulls = await github.rest.pulls.list({
+                owner,
+                repo,
+                state: 'open',
+                head: `${wfRun.head_repository.owner.login}:${wfRun.head_branch}`
+              });
+              if (pulls.data.length > 0) {
+                prNumber = pulls.data[0].number;
+              }
+            }
+
+            if (!prNumber) {
+              core.warning('Could not determine PR number for workflow_run ' + runId);
+              return;
+            }
+
+            let summaryDetails = '';
+            const summaryMatch = logText.match(/PR_SUMMARY_B64=([A-Za-z0-9+/=]+)/);
+            if (summaryMatch) {
+              summaryDetails = Buffer.from(summaryMatch[1], 'base64').toString('utf8').trim();
+            }
+
+            const fwUrl = `https://nightly.link/${owner}/${repo}/actions/runs/${runId}/polyend-tracker-ce-firmware.zip`;
+            const sdCardUrl = `https://nightly.link/${owner}/${repo}/actions/runs/${runId}/polyend-tracker-ce-sd-card.zip`;
+            const marker = '<!-- polyend-tracker-ce-pr-firmware -->';
+
+            const body = [
+              marker,
+              '### Polyend Tracker CE Test Firmware & SD Card Content',
+              '',
+              'This pull request passed all build checks. You can download and test the built firmware for **Original Tracker**, **Tracker+**, and **Tracker Mini** (`Build: ' + shortSha + '`) and the matching SD card content (`/System/`) directly using the links below (no GitHub account required):',
+              '',
+              `* **[Download Firmware (.zip)](${fwUrl})**`,
+              `* **[Download SD Card Content (.zip)](${sdCardUrl})** (\`/System/\`)`,
+              '',
+              '<details>',
+              '<summary><b>How to Install & Flash on Your Tracker</b></summary>',
+              '',
+              '### 1. Flashing the Firmware (`.ptf`)',
+              `1. Download and unzip **[polyend-tracker-ce-firmware.zip](${fwUrl})**.`,
+              '2. Copy the `.ptf` file matching your hardware to the **`/Firmware/`** folder on your Tracker\'s microSD card:',
+              `   * **Original Polyend Tracker**: \`PolyendTracker_CE_${shortSha}.ptf\``,
+              `   * **Polyend Tracker+**: \`TrackerPlus_CE_${shortSha}.ptf\``,
+              `   * **Polyend Tracker Mini**: \`TrackerMini_CE_${shortSha}.ptf\``,
+              '3. Insert the microSD card into your Tracker, navigate to **Config → Firmware → Firmware update**, select the `.ptf` file, and confirm.',
+              `4. Once rebooted, you can verify you are running this PR build under **Config → Firmware** (\`Build: ${shortSha}\`).`,
+              '',
+              '### 2. Installing SD Card Content (`/System/`)',
+              `1. Download and unzip **[polyend-tracker-ce-sd-card.zip](${sdCardUrl})**.`,
+              '2. Copy the **`System/`** folder to the root directory of your Tracker\'s microSD card (you can optionally rename it to **`.system/`** if you prefer it hidden).',
+              '',
+              '### 3. Emergency Recovery (Just in Case)',
+              'The Tracker\'s bootloader is hardware-isolated from the firmware. If a test build ever fails to boot:',
+              '1. Place a known-good, stable `.ptf` firmware file inside the **`/Firmware/`** folder on your microSD card (ideally as the only `.ptf` file in that folder).',
+              '2. Insert the microSD card and power on your Tracker.',
+              '3. Use a paperclip or SIM-eject pin to press the **recessed hardware Reset / Emergency Bootloader pinhole button** (on the bottom of Original Tracker / Tracker+, or next to the USB-C port on Tracker Mini). The bootloader will automatically flash the `.ptf` file from `/Firmware/`.',
+              '',
+              '</details>',
+              '',
+              '<details>',
+              '<summary><b>Firmware File Sizes & Linker Memory Summary</b></summary>',
+              '',
+              summaryDetails,
+              '',
+              '</details>'
+            ].join('\n');
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number: prNumber,
+              per_page: 100
+            });
+            const existing = comments.find(c => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner,
+                repo,
+                comment_id: existing.id,
+                body
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: prNumber,
+                body
+              });
+            }
