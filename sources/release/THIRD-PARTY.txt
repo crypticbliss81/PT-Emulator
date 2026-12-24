@@ -1,0 +1,13 @@
+ptemu.exe and ptemu-headless.exe contain parts of these projects:
+
+Roboto Mono
+  Glyphs of Roboto Mono Light, converted to a bitmap font.
+  Copyright The Roboto Mono Project Authors
+  Apache License 2.0. The full text of that license is at the start of
+  LICENSE-LLVM.txt; the LLVM exceptions there do not apply to the font.
+
+LLVM (libc++, libunwind, compiler-rt)
+  Apache License 2.0 with LLVM exceptions, see LICENSE-LLVM.txt
+
+mingw-w64 runtime and winpthreads
+  see LICENSE-mingw-w64-runtime.txt and LICENSE-winpthreads.txt

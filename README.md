@@ -30,16 +30,17 @@ PT Emulator is an independent project and not affiliated with or endorsed by Pol
 
 ## Getting started
 
-You need 64-bit Windows, a firmware file for the original Tracker, and the files for its SD card. For the Community Edition, both are on its [release page](https://github.com/polyend/tracker-ce/releases).
+You need 64-bit Windows 10 or 11, a firmware file for the original Tracker, and the files for its SD card. For the Community Edition, both are on its [release page](https://github.com/polyend/tracker-ce/releases).
 
-1. Unpack the SD card files into a folder and turn it into a card image, here with 1024 MB:
+1. Download `PT-Emulator_….zip` from the [latest release](https://github.com/crypticbliss81/PT-Emulator/releases/latest) and unpack it into a folder of your own.
+2. Unpack the SD card files into another folder and turn it into a card image, here with 1024 MB:
 
    ```powershell
-   .\ptemu-headless.exe --make-card C:\path\to\folder sdcard\card.vhd 1024
+   .\ptemu-headless.exe --make-card C:\path\to\folder card.vhd 1024
    ```
 
-2. Start `ptemu.exe` and choose the image under **Machine > Insert SD card**.
-3. Drop the `.ptf` file on the window.
+3. Start `ptemu.exe` and choose the image under **Machine > Insert SD card**. If Windows SmartScreen shows a warning, choose **More info > Run anyway**.
+4. Drop the `.ptf` file on the window.
 
 The emulator remembers the firmware and the card. The firmware writes to the card image, so keep a copy if its contents matter to you.
 
@@ -102,11 +103,13 @@ The compiler is [llvm-mingw](https://github.com/mstorsjo/llvm-mingw/releases). U
 powershell -ExecutionPolicy Bypass -File sources\build_windows.ps1
 ```
 
-This creates `ptemu.exe` and `ptemu-headless.exe`. `sources\tests\run.ps1` runs the tests.
+This creates `ptemu.exe` and `ptemu-headless.exe`. `sources\tests\run.ps1` runs the tests, and `sources\build_release.ps1 -Version 0.1` packs the zip for a release.
 
 The [manual](sources/HANDBUCH.md) (in German) covers everything in detail, including the debugger, MIDI, the bootloader and all tests.
 
-## Credits
+## License and credits
+
+PT Emulator is released under the [MIT license](LICENSE). Other licenses apply to these parts:
 
 - The [Polyend Tracker Community Edition](https://github.com/polyend/tracker-ce) is covered by its [own license](sources/tracker-ce-main/LICENSE): MIT with a commercial clone restriction. Its third-party components are listed in the [NOTICE](sources/tracker-ce-main/NOTICE.md).
 - The replacement font is based on Roboto Mono, under the Apache License 2.0.
